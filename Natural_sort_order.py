@@ -1,17 +1,17 @@
-# The export files of tonight's load, like "orders_10.csv": the table name, _, the batch number and ".csv".
-# The tests also try other values here, so keep this line.
-files = ["orders_10.csv", "payments_2.csv", "orders_2.csv", "customers_12.csv", "orders_1.csv", "customers_3.csv"]
-load_order = []
+files = ["sales_100.csv", "sales_9.csv", "sales_25.csv", "sales_1.csv", "sales_10.csv"]
+
 sortbal = []
-rows = []
-for name in files:
-    table = name[:name.find("_")]
-    batch_number = int(name[name.find("_") + 1:name.find(".")])
-    rows.append([table, batch_number, name])
-rows.sort()
- 
+for file in files:
+    chupfile = file.removesuffix(".csv")
+    table, batch = chupfile.rsplit("_", 1)
+    batch = int(batch)
+    item = (table, batch, file)
+    sortbal.append(item)
+
+sorted_tuples = sorted(sortbal)
+
 load_order = []
-for table, batch_number, name in rows:
-    load_order.append(name)
- 
+for load in sorted_tuples:
+    load_order.append(load[2])
+
 print(load_order)
