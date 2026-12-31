@@ -75,29 +75,6 @@ def validate_user_data(name, email, password):
 
     return True
 
-def validate_user_data(name, email, password):
-    """Validate all user registration fields and raise ValueError on failure.
-
-    Args:
-        name (str): Candidate user name.
-        email (str): Candidate email address.
-        password (str): Candidate password.
-
-    Returns:
-        bool: True if all validations pass.
-
-    Raises:
-        ValueError: If name, email, or password fails validation.
-    """
-    if not validate_name(name):
-        raise ValueError("Invalid name: must be at least 3 characters long")
-    elif not validate_email(email):
-        raise ValueError("Invalid email: must contain '@' and '.'")
-    elif not validate_password(password):
-        raise ValueError("Invalid password: must be at least 8 characters with an uppercase letter and a digit")
-    return True
-
-
 registered_users = []
 failed_registrations = []
 
