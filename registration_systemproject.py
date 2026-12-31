@@ -29,29 +29,50 @@ def validate_email(email):
 
 
 def validate_password(password):
-    """Check if the password is at least 8 characters with an uppercase letter and a digit.
+    """Return a list of specific validation issues found in the password.
 
     Args:
         password (str): The candidate password.
 
     Returns:
-        bool: True if all password requirements are met, False otherwise.
+        list[str]: Missing password requirements; empty list if valid.
     """
-    has_upper = False
-    has_digit = False
-    if len(password) >= 8:
-        for i in password:
-            if i.isupper():
-                has_upper = True
-            if i.isnumeric():
-                has_digit = True
-        if has_digit and has_upper:
-            return True
-        else:
-            return False
-    else:
-        return False
+    errors = []
 
+    if len(password) < 8:
+        errors.append("at least 8 characters")
+    if not any(char.isupper() for char in password):
+        errors.append("at least one uppercase letter")
+    if not any(char.isnumeric() for char in password):
+        errors.append("at least one digit")
+
+    return errors
+
+
+def validate_user_data(name, email, password):
+    """Validate all user registration fields and raise ValueError with details.
+
+    Args:
+        name (str): Candidate user name.
+        email (str): Candidate email address.
+        password (str): Candidate password.
+
+    Returns:
+        bool: True if all validations pass.
+
+    Raises:
+        ValueError: If any field fails validation.
+    """
+    if not validate_name(name):
+        raise ValueError("Invalid name: must be at least 3 characters long")
+    if not validate_email(email):
+        raise ValueError("Invalid email: must contain '@' and '.'")
+
+    password_errors = validate_password(password)
+    if password_errors:
+        raise ValueError("Invalid password: missing " + ", ".join(password_errors))
+
+    return True
 
 def validate_user_data(name, email, password):
     """Validate all user registration fields and raise ValueError on failure.
