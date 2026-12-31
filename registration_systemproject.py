@@ -1,3 +1,4 @@
+"""this is my first Project in PYTHON"""
 def validate_name(name):
     """Validate that the user's name is at least 3 characters long.
 
